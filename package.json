@@ -1,0 +1,34 @@
+{
+  "name": "ui-performance-testing-integration",
+  "version": "1.0.0",
+  "description": "Practical implementation demonstrating how UI automation (Cypress) and performance testing (K6) work together",
+  "main": "sample-app/server.js",
+  "scripts": {
+    "start:app": "node sample-app/server.js",
+    "test:cypress": "cypress run",
+    "test:cypress:open": "cypress open",
+    "test:k6:load": "k6 run k6/load-test.js",
+    "test:k6:stress": "k6 run k6/stress-test.js",
+    "test:k6:ui": "k6 run k6/ui-validation-test.js",
+    "test:all": "node integration/test-orchestrator.js",
+    "report": "node integration/report-generator.js"
+  },
+  "keywords": [
+    "cypress",
+    "k6",
+    "performance-testing",
+    "ui-automation",
+    "testing",
+    "integration"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0",
+    "chart.js": "^4.4.0"
+  }
+}

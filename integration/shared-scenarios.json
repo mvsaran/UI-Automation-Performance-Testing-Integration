@@ -1,0 +1,144 @@
+{
+    "scenarios": [
+        {
+            "id": "complete_purchase",
+            "name": "Complete Purchase Journey",
+            "description": "User browses products, adds items to cart, and completes checkout",
+            "steps": [
+                {
+                    "action": "visit_homepage",
+                    "endpoint": "/",
+                    "expectedResponse": 200
+                },
+                {
+                    "action": "load_products",
+                    "endpoint": "/api/products",
+                    "expectedResponse": 200,
+                    "performanceThreshold": 500
+                },
+                {
+                    "action": "add_to_cart",
+                    "endpoint": "/api/cart/{sessionId}",
+                    "method": "POST",
+                    "payload": {
+                        "productId": 1,
+                        "quantity": 1
+                    },
+                    "expectedResponse": 200,
+                    "performanceThreshold": 400
+                },
+                {
+                    "action": "view_cart",
+                    "endpoint": "/api/cart/{sessionId}",
+                    "expectedResponse": 200,
+                    "performanceThreshold": 300
+                },
+                {
+                    "action": "checkout",
+                    "endpoint": "/api/checkout/{sessionId}",
+                    "method": "POST",
+                    "payload": {
+                        "customerInfo": {
+                            "name": "Test User",
+                            "email": "test@example.com",
+                            "phone": "1234567890",
+                            "address": "123 Test St"
+                        }
+                    },
+                    "expectedResponse": 200,
+                    "performanceThreshold": 1000
+                }
+            ],
+            "performanceGoals": {
+                "totalTime": 3000,
+                "apiCallsUnder": 500
+            }
+        },
+        {
+            "id": "browse_products",
+            "name": "Browse Products",
+            "description": "User browses product catalog",
+            "steps": [
+                {
+                    "action": "visit_homepage",
+                    "endpoint": "/",
+                    "expectedResponse": 200
+                },
+                {
+                    "action": "load_products",
+                    "endpoint": "/api/products",
+                    "expectedResponse": 200,
+                    "performanceThreshold": 500
+                }
+            ],
+            "performanceGoals": {
+                "totalTime": 2000,
+                "pageLoadUnder": 1500
+            }
+        },
+        {
+            "id": "cart_operations",
+            "name": "Cart Operations",
+            "description": "Add, update, and remove items from cart",
+            "steps": [
+                {
+                    "action": "add_to_cart",
+                    "endpoint": "/api/cart/{sessionId}",
+                    "method": "POST",
+                    "performanceThreshold": 400
+                },
+                {
+                    "action": "update_quantity",
+                    "endpoint": "/api/cart/{sessionId}/{productId}",
+                    "method": "PUT",
+                    "performanceThreshold": 300
+                },
+                {
+                    "action": "remove_from_cart",
+                    "endpoint": "/api/cart/{sessionId}/{productId}",
+                    "method": "DELETE",
+                    "performanceThreshold": 300
+                }
+            ],
+            "performanceGoals": {
+                "allOperationsUnder": 400
+            }
+        }
+    ],
+    "performanceBaselines": {
+        "pageLoad": 2000,
+        "apiResponse": 500,
+        "checkout": 1000,
+        "errorRate": 0.05
+    },
+    "testData": {
+        "products": [
+            {
+                "id": 1,
+                "name": "Wireless Headphones"
+            },
+            {
+                "id": 2,
+                "name": "Smart Watch"
+            },
+            {
+                "id": 3,
+                "name": "Laptop Backpack"
+            }
+        ],
+        "customers": [
+            {
+                "name": "John Doe",
+                "email": "john@example.com",
+                "phone": "1234567890",
+                "address": "123 Main St"
+            },
+            {
+                "name": "Jane Smith",
+                "email": "jane@example.com",
+                "phone": "0987654321",
+                "address": "456 Oak Ave"
+            }
+        ]
+    }
+}
