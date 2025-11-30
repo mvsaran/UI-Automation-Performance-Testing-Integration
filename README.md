@@ -35,9 +35,32 @@ This project showcases the **practical integration** of two complementary testin
 
 ## 🎬 Demo
 
-![Application Demo](file:///C:/Users/mvsar/.gemini/antigravity/brain/0ffe9826-f7d0-494b-91f0-2d71d70e1e5a/app_demo_1764507928466.webp)
+<div align="center">
+
+### Application Demo
+
+![Application Demo](demo.webp)
 
 *Complete shopping journey: Browse products → Add to cart → Checkout*
+
+### 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="screenshots/homepage.png" width="400px" alt="Homepage"/>
+      <br />
+      <b>Homepage - Product Listing</b>
+    </td>
+    <td align="center">
+      <img src="screenshots/cart-modal.png" width="400px" alt="Cart Modal"/>
+      <br />
+      <b>Shopping Cart Modal</b>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 ## 🏗️ Project Structure
 
